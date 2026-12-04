@@ -1,0 +1,452 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --text: #eff3ed;
+  --text-soft: #c2cec7;
+  --accent: #c4dda9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+html {
+  background: #102027;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--text);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.airport-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #102027;
+}
+
+.map-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #102027;
+}
+
+.airport-3d-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.airport-3d-layer.is-hidden {
+  display: none;
+}
+
+.airport-3d-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.airport-3d-canvas,
+.airport-3d-labels {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.airport-3d-canvas {
+  touch-action: none;
+}
+
+.airport-3d-labels {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map-chrome {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-brand,
+.map-mode-switch,
+.map-attribution {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.map-brand {
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid rgb(187 206 190 / 28%);
+  border-radius: 10px;
+  background: rgb(15 27 31 / 91%);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 20%);
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+
+.map-brand-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #576b57;
+  border-radius: 8px;
+  background: #26372f;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.map-brand-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.map-brand-copy strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.map-brand-copy strong span {
+  color: var(--accent);
+}
+
+.map-brand-copy small {
+  color: #b5c2ba;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+.map-brand-copy i,
+.map-attribution i {
+  color: #9db190;
+  font-style: normal;
+}
+
+.map-mode-switch {
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgb(187 206 190 / 30%);
+  border-radius: 9px;
+  background: rgb(15 27 31 / 93%);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(10px);
+}
+
+.map-mode-switch button {
+  min-width: 42px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #b0beb7;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 730;
+  letter-spacing: .07em;
+}
+
+.map-mode-switch button:hover {
+  color: #f0f4ee;
+}
+
+.map-mode-switch button.is-active {
+  border-color: #536650;
+  background: #354538;
+  color: #e5f1da;
+}
+
+.map-attribution {
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  display: grid;
+  gap: 5px;
+  max-width: min(560px, calc(100vw - 160px));
+  color: #c1cbc5;
+  font-size: 9px;
+  line-height: 1.35;
+  text-shadow: 0 1px 4px #0b171a;
+  pointer-events: auto;
+}
+
+.map-attribution a {
+  color: #e3eadf;
+  text-decoration-color: #9eae9f;
+  text-underline-offset: 2px;
+}
+
+.map-attribution a:hover {
+  color: var(--accent);
+}
+
+.map-data-note {
+  color: #b6c1ba;
+  font-size: 8px;
+}
+
+.map-gesture-hint {
+  color: #d0d9d2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.portrait-orientation-note {
+  display: none;
+}
+
+.airport-3d-controls,
+.map-controls {
+  position: absolute;
+  z-index: 3;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgb(188 205 192 / 42%);
+  border-radius: 9px;
+  background: rgb(16 28 32 / 94%);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(10px);
+}
+
+.airport-3d-controls button,
+.map-controls button {
+  display: grid;
+  width: 39px;
+  height: 38px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid #3c4d4b;
+  background: transparent;
+  color: #e3e9e2;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.airport-3d-controls button:last-child,
+.map-controls button:last-child {
+  border-right: 0;
+}
+
+.airport-3d-controls button:hover,
+.map-controls button:hover:not(:disabled) {
+  background: #314239;
+  color: var(--accent);
+}
+
+.map-controls button:disabled {
+  color: #87958f;
+  cursor: default;
+}
+
+.airport-3d-hint {
+  display: none;
+}
+
+.map-mode-notice {
+  position: absolute;
+  z-index: 5;
+  top: max(64px, calc(env(safe-area-inset-top) + 52px));
+  left: 50%;
+  max-width: calc(100% - 28px);
+  padding: 9px 12px;
+  border: 1px solid #746047;
+  border-radius: 8px;
+  background: rgb(31 29 23 / 95%);
+  color: #f0d5ae;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.airport-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.airport-svg.is-dragging {
+  cursor: grabbing;
+}
+
+.airport-svg image {
+  pointer-events: none;
+}
+
+.map-controls {
+  z-index: 2;
+}
+
+@media (max-width: 520px) {
+  .map-brand {
+    top: max(9px, env(safe-area-inset-top));
+    left: max(9px, env(safe-area-inset-left));
+    gap: 7px;
+    padding: 7px 9px 7px 7px;
+  }
+
+  .map-brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .map-brand-copy strong {
+    font-size: 12px;
+  }
+
+  .map-brand-copy small {
+    font-size: 6px;
+  }
+
+  .map-mode-switch {
+    top: max(9px, env(safe-area-inset-top));
+    right: max(9px, env(safe-area-inset-right));
+    gap: 1px;
+    padding: 3px;
+  }
+
+  .map-mode-switch button {
+    min-width: 34px;
+    min-height: 29px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .map-attribution {
+    bottom: max(70px, calc(env(safe-area-inset-bottom) + 62px));
+    left: max(10px, env(safe-area-inset-left));
+    max-width: calc(100vw - 20px);
+    gap: 4px;
+    font-size: 8px;
+  }
+
+  .map-data-note {
+    max-width: calc(100vw - 24px);
+    font-size: 7px;
+  }
+
+  .portrait-orientation-note {
+    display: inline;
+    color: #9fb195;
+    font-size: 7px;
+  }
+
+  .airport-3d-controls,
+  .map-controls {
+    right: max(9px, env(safe-area-inset-right));
+    bottom: max(9px, env(safe-area-inset-bottom));
+  }
+
+  .airport-3d-controls button,
+  .map-controls button {
+    width: 35px;
+    height: 34px;
+  }
+
+  .map-mode-notice {
+    top: max(54px, calc(env(safe-area-inset-top) + 48px));
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .map-brand {
+    gap: 6px;
+  }
+
+  .map-brand-mark {
+    width: 25px;
+    height: 25px;
+  }
+
+  .map-brand-copy small {
+    letter-spacing: .06em;
+  }
+
+  .map-attribution {
+    bottom: max(74px, calc(env(safe-area-inset-bottom) + 66px));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .map-mode-switch button,
+  .airport-3d-controls button,
+  .map-controls button {
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+}

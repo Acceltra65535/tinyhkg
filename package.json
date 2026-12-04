@@ -1,0 +1,31 @@
+{
+  "name": "tinyhkg",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "waku dev",
+    "map:build": "node scripts/build-airport-map.mjs",
+    "prebuild": "npm run map:build",
+    "build": "waku build",
+    "start": "waku start",
+    "typegen": "waku router typegen"
+  },
+  "dependencies": {
+    "hono": "^4.13.17",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "react-server-dom-webpack": "~19.3.1",
+    "three": "^0.187.0",
+    "waku": "1.0.0-rc.5"
+  },
+  "devDependencies": {
+    "@rolldown/plugin-babel": "^0.2.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "typescript": "^6.0.3"
+  }
+}

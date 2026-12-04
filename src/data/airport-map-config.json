@@ -1,0 +1,74 @@
+{
+  "viewBox": {
+    "width": 1100,
+    "height": 750
+  },
+  "bounds": {
+    "minLongitude": 113.875,
+    "maxLongitude": 113.945,
+    "minLatitude": 22.292,
+    "maxLatitude": 22.336
+  },
+  "runways": [
+    {
+      "id": "07L/25R",
+      "widthMeters": 60,
+      "ends": [
+        {
+          "designation": "07L",
+          "arrivalDirection": "eastbound",
+          "departureDirection": "eastbound",
+          "position": [113.8806988, 22.3210705],
+          "label": { "offsetX": -18, "offsetY": 0, "anchor": "end" }
+        },
+        {
+          "designation": "25R",
+          "arrivalDirection": "westbound",
+          "departureDirection": "westbound",
+          "position": [113.91715, 22.3328187],
+          "label": { "offsetX": 18, "offsetY": 0, "anchor": "start" }
+        }
+      ]
+    },
+    {
+      "id": "07C/25C",
+      "widthMeters": 60,
+      "ends": [
+        {
+          "designation": "07C",
+          "arrivalDirection": "eastbound",
+          "departureDirection": "eastbound",
+          "position": [113.8936028, 22.3095087],
+          "label": { "offsetX": -18, "offsetY": 0, "anchor": "end" }
+        },
+        {
+          "designation": "25C",
+          "arrivalDirection": "westbound",
+          "departureDirection": "westbound",
+          "position": [113.9323517, 22.3219943],
+          "label": { "offsetX": 18, "offsetY": 0, "anchor": "start" }
+        }
+      ]
+    },
+    {
+      "id": "07R/25L",
+      "widthMeters": 60,
+      "ends": [
+        {
+          "designation": "07R",
+          "arrivalDirection": "eastbound",
+          "departureDirection": "eastbound",
+          "position": [113.8979744, 22.2962344],
+          "label": { "offsetX": -18, "offsetY": 0, "anchor": "end" }
+        },
+        {
+          "designation": "25L",
+          "arrivalDirection": "westbound",
+          "departureDirection": "westbound",
+          "position": [113.9328156, 22.3074689],
+          "label": { "offsetX": 18, "offsetY": 0, "anchor": "start" }
+        }
+      ]
+    }
+  ]
+}
